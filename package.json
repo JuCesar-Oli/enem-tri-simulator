@@ -1,0 +1,9 @@
+{
+  "name": "simulado-enem",
+  "version": "1.0.0",
+  "description": "ENEM practice exams with real questions and IRT (TRI) score estimation",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
