@@ -1,5 +1,5 @@
 {
-  "name": "simulado-enem",
+  "name": "enem-tri-simulator",
   "version": "1.0.0",
   "description": "ENEM practice exams with real questions and IRT (TRI) score estimation",
   "private": true,
