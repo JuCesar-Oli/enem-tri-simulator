@@ -1,11 +1,17 @@
 # Simulado ENEM
 
+[![Testes](https://github.com/JuCesar-Oli/enem-tri-simulator/actions/workflows/testes.yml/badge.svg)](https://github.com/JuCesar-Oli/enem-tri-simulator/actions/workflows/testes.yml)
+
+**▶ Teste online: [jucesar-oli.github.io/enem-tri-simulator](https://jucesar-oli.github.io/enem-tri-simulator/)**
+
 Simulados com questões reais do ENEM (2009–2023), usando a API aberta [enem.dev](https://enem.dev) ([repositório](https://github.com/yunger7/enem-api)) e os **microdados oficiais do INEP**.
 
 > Projeto pessoal e **não oficial**: não tem ligação com o INEP. As questões vêm da API aberta enem.dev, e os parâmetros TRI vêm dos microdados públicos do INEP.
 
 ## Como usar
-Abra o `index.html` no navegador (dois cliques). Não precisa instalar nada.
+**Online:** acesse [jucesar-oli.github.io/enem-tri-simulator](https://jucesar-oli.github.io/enem-tri-simulator/).
+
+**No seu computador:** abra o `index.html` no navegador (dois cliques). Não precisa instalar nada.
 
 ## O que faz
 - **Prova original**: um dia inteiro de uma prova real, na ordem original e com o tempo oficial (5h30 ou 5h).
@@ -73,7 +79,7 @@ O projeto se apoia em duas fontes abertas e junta as duas:
 ```bash
 npm test
 ```
-São 5 testes automatizados (`node:test`) do cálculo da TRI. Eles conferem os limites da probabilidade de acerto, que a nota cresce com os acertos, que a faixa provável estreita com mais questões e os casos inválidos. Além disso, `scripts/valida.js` roda o código real do app sobre todas as questões, e `scripts/tri_valida.py` compara a nota calculada com as notas oficiais do INEP.
+São 5 testes automatizados (`node:test`) do cálculo da TRI, que rodam sozinhos no **GitHub Actions** a cada envio de código. Eles conferem os limites da probabilidade de acerto, que a nota cresce com os acertos, que a faixa provável estreita com mais questões e os casos inválidos. Além disso, `scripts/valida.js` roda o código real do app sobre todas as questões, e `scripts/tri_valida.py` compara a nota calculada com as notas oficiais do INEP.
 
 ## Limitações
 - **Inglês**: a API só tem a versão em inglês das questões de idioma em poucos anos. Nos outros, Linguagens fica com 40 questões.
@@ -89,4 +95,4 @@ São 5 testes automatizados (`node:test`) do cálculo da TRI. Eles conferem os l
 ---
 
 ## 🇺🇸 In English
-**ENEM practice exams** (Brazil's national high-school exam), using real questions from 2009 to 2023. It integrates two open sources: the [enem.dev](https://enem.dev) API, with fixes for its data issues on my side, and the official INEP microdata. The two are matched without a shared ID by comparing answer-key sequences. It runs in the browser with plain HTML, CSS and JavaScript, with no build step and no install. It estimates the score with **Item Response Theory** (3PL + EAP, the same method as the official exam), validated against official ENEM 2023 scores (mean error 0.03 points, 99% within 0.06). The app generates per-subject error reports, a focus plan and progress tracking. Python scripts build the dataset from the public INEP microdata, reading only the needed parts of multi-GB ZIP files through HTTP Range requests. Tested with `node:test`. MIT licensed.
+**ENEM practice exams** (Brazil's national high-school exam), using real questions from 2009 to 2023. It integrates two open sources: the [enem.dev](https://enem.dev) API, with fixes for its data issues on my side, and the official INEP microdata. The two are matched without a shared ID by comparing answer-key sequences. It runs in the browser with plain HTML, CSS and JavaScript, with no build step and no install. It estimates the score with **Item Response Theory** (3PL + EAP, the same method as the official exam), validated against official ENEM 2023 scores (mean error 0.03 points, 99% within 0.06). The app generates per-subject error reports, a focus plan and progress tracking. Python scripts build the dataset from the public INEP microdata, reading only the needed parts of multi-GB ZIP files through HTTP Range requests. Tested with `node:test` on GitHub Actions. Live demo: https://jucesar-oli.github.io/enem-tri-simulator/. MIT licensed.
