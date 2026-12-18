@@ -22,7 +22,7 @@ Abra o `index.html` no navegador (dois cliques). Não precisa instalar nada.
 
 ## A nota TRI
 Usa o mesmo método do INEP: modelo de 3 parâmetros + estimativa EAP, com os parâmetros oficiais de cada questão.
-Foi **validada com 4.000 participantes reais do ENEM 2023**: a nota calculada bateu com a oficial (diferença máxima de 0,5 ponto, que é o arredondamento).
+Foi **validada com participantes reais do ENEM 2023** (amostra de 4.000 inscritos, cerca de 11.600 notas nas 4 áreas): o **erro médio foi de 0,03 ponto** e **99% das notas ficaram a até 0,06 ponto da oficial**. Só 2 notas passaram de 0,1 ponto.
 Com poucas questões por área a faixa fica larga. Para uma estimativa confiável, faça a área inteira (45 questões).
 
 ## Fontes de dados e o que construí por cima
@@ -89,4 +89,4 @@ São 5 testes automatizados (`node:test`) do cálculo da TRI. Eles conferem os l
 ---
 
 ## 🇺🇸 In English
-**ENEM practice exams** (Brazil's national high-school exam), using real questions from 2009 to 2023. It integrates two open sources: the [enem.dev](https://enem.dev) API, with fixes for its data issues on my side, and the official INEP microdata. The two are matched without a shared ID by comparing answer-key sequences. It runs in the browser with plain HTML, CSS and JavaScript, with no build step and no install. It estimates the score with **Item Response Theory** (3PL + EAP, the same method as the official exam), validated against the official scores of 4,000 real participants. The app generates per-subject error reports, a focus plan and progress tracking. Python scripts build the dataset from the public INEP microdata, reading only the needed parts of multi-GB ZIP files through HTTP Range requests. Tested with `node:test`. MIT licensed.
+**ENEM practice exams** (Brazil's national high-school exam), using real questions from 2009 to 2023. It integrates two open sources: the [enem.dev](https://enem.dev) API, with fixes for its data issues on my side, and the official INEP microdata. The two are matched without a shared ID by comparing answer-key sequences. It runs in the browser with plain HTML, CSS and JavaScript, with no build step and no install. It estimates the score with **Item Response Theory** (3PL + EAP, the same method as the official exam), validated against official ENEM 2023 scores (mean error 0.03 points, 99% within 0.06). The app generates per-subject error reports, a focus plan and progress tracking. Python scripts build the dataset from the public INEP microdata, reading only the needed parts of multi-GB ZIP files through HTTP Range requests. Tested with `node:test`. MIT licensed.
